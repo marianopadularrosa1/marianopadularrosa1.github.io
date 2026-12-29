@@ -5,25 +5,25 @@ export type Lang = 'en' | 'es';
 
 const en = {
   ogLocale: 'en_GB',
-  homeTitle: 'Mariano Padularrosa | Salesforce Architect in Argentina',
+  homeTitle: 'Mariano Padularrosa | Salesforce Specialist in Argentina',
   metaDescription:
-    'Salesforce architect in Spain with 13 certifications, including Application, Data and Sharing & Visibility Architect. Apex, LWC, integrations and Agentforce.',
+    'Salesforce specialist in Argentina with 5 certifications. Apex, LWC, integrations, Flows, Sales Cloud and Service Cloud.',
   skip: 'Skip to content',
   downloadCv: 'Download CV',
   download: 'Download',
-  cvFile: 'David_Roman_CV.pdf',
+  cvFile: 'Mariano_Padularrosa_CV.pdf',
   backToTop: 'Back to top',
   nav: { home: 'Home', experience: 'Experience', blog: 'Blog', menu: 'Open main menu' },
   hero: {
     kicker: 'Professional Portfolio',
     intro:
-      'Certified Salesforce architect based in Argentina. I design robust, scalable architectures and optimize critical business processes across the Salesforce ecosystem.',
+      'Certified Salesforce specialist based in Argentina. I design robust, scalable solutions and optimize critical business processes across the Salesforce ecosystem.',
     contact: "Let's talk",
-    photoAlt: 'Mariano Padularrosa, Salesforce Architect',
+    photoAlt: 'Mariano Padularrosa, Salesforce Specialist',
     years: 'Years of experience',
     certs: 'Salesforce certs',
     projects: 'Projects',
-    sealLabel: 'All-Star Ranger: see my Trailblazer profile',
+    sealLabel: 'Expeditioner: see my Trailblazer profile',
   },
   clients: 'Brands I have delivered Salesforce work for',
   work: {
@@ -47,16 +47,37 @@ const en = {
   experience: {
     title: 'Work Experience',
     present: 'Present',
-    sirocco:
-      'Development of scalable solutions for international clients under SAFe methodology. Specialized in Apex, Lightning Web Components (LWC) and complex integrations, with deployment via Copado.',
-    inetum:
-      'Technical reference in Salesforce architecture, designing secure and scalable solutions. Team leadership and definition of CI/CD strategies and system evolution.',
-    omegaLead:
-      'Lead in designing advanced solutions integrating Agentforce. Mentoring junior profiles, optimizing critical processes, and code review under CI/CD standards.',
-    omegaConsultant:
-      'Implementation of multi-sector automations and integrations. Responsible for data migrations, secure environment configuration, and advanced development in Apex and LWC.',
-    omegaDeveloper:
-      'Platform customization and business process automation focused on Sales and Service Cloud, ensuring maintainable and scalable solutions.',
+    profound: [
+      'Lead Salesforce CRM customization, development, and integrations focused on Sales Cloud projects.',
+      'Partner on RevOps processes, security models, scalable architectures, and data models.',
+      'Build complex process automations and full-stack solutions using Flows, LWC, Aura, Apex, REST APIs, Python, n8n, JavaScript, Claude Code, and Cursor Code Pro.',
+      'Develop custom CPQ functionality and standardize CI/CD release management using Salesforce DevOps Center and GitHub.',
+      'Configure OwnBackup for production data protection and disaster recovery.',
+    ],
+    cloudgaia: [
+      'Led Salesforce customization, development, integrations, process automation, and agile delivery across Sales, Service, Financial, and Insurance industries.',
+      'Integrated Salesforce with Azure Cognitive Services, Monday.com, and external APIs.',
+    ],
+    findo: [
+      'Implemented backend RESTful APIs and microservices for a fintech B2B/B2C application.',
+      'Managed AWS deployment and CI/CD DevOps scripting using Java, Spring Boot, and PostgreSQL.',
+    ],
+    movistar: [
+      'Built backend APIs for digital-channel web applications and mobile applications.',
+      'Performed load and stress testing with LoadRunner and collaborated across agile product, marketing, SOA, and architecture teams.',
+    ],
+    telecom: [
+      'Worked in the Integration and Technology Department on online billing solutions.',
+      'Handled middleware, Diameter, SOAP, SQL, Python, and Bash integration work, plus UAT and QA testing.',
+    ],
+    isban: [
+      'Developed Java and PL/SQL solutions for banking systems, wholesale exchanges, foreign-currency quotation, internal audit, and laundering-prevention workflows.',
+      'Supported AFIP compliance and managed Oracle 11g and SQL Server databases.',
+    ],
+    utn: [
+      'Developed judiciary and legal-database reporting solutions.',
+      'Automated statistics using SQL Server, PL/SQL, Visual Basic, and Java.',
+    ],
   },
   projects: {
     title: ['Open source &', 'side projects'],
@@ -103,7 +124,7 @@ const en = {
       invalid: 'Please fill in every field so I can actually reply.',
       success: 'Got it. I will read it and reply by email.',
       failure:
-        'That did not go through. Please email davidromancastellano@gmail.com directly — I do not want to lose your message.',
+        'That did not go through. Please email mariano.padularrosa@gmail.com directly — I do not want to lose your message.',
     },
   },
   footer: {
@@ -132,25 +153,25 @@ const en = {
 
 const es: typeof en = {
   ogLocale: 'es_ES',
-  homeTitle: 'Mariano Padularrosa | Arquitecto Salesforce en Argentina',
+  homeTitle: 'Mariano Padularrosa | Especialista Salesforce en Argentina',
   metaDescription:
-    'Arquitecto Salesforce en España con 13 certificaciones, entre ellas Application, Data y Sharing & Visibility Architect. Apex, LWC, integraciones y Agentforce.',
+    'Especialista Salesforce en Argentina con 5 certificaciones. Apex, LWC, integraciones, Flows, Sales Cloud y Service Cloud.',
   skip: 'Saltar al contenido',
   downloadCv: 'Descargar CV',
   download: 'Descargar',
-  cvFile: 'CV_David_Roman.pdf',
+  cvFile: 'Mariano_Padularrosa_CV.pdf',
   backToTop: 'Volver arriba',
   nav: { home: 'Inicio', experience: 'Experiencia', blog: 'Blog', menu: 'Abrir el menú' },
   hero: {
     kicker: 'Portfolio profesional',
     intro:
-      'Arquitecto Salesforce certificado, en España. Diseño arquitecturas robustas y escalables y optimizo procesos de negocio críticos dentro del ecosistema Salesforce.',
+      'Especialista Salesforce certificado, en Argentina. Diseño soluciones robustas y escalables y optimizo procesos de negocio críticos dentro del ecosistema Salesforce.',
     contact: 'Hablemos',
-    photoAlt: 'Mariano Padularrosa, Arquitecto Salesforce',
+    photoAlt: 'Mariano Padularrosa, Especialista Salesforce',
     years: 'Años de experiencia',
     certs: 'Certificaciones',
     projects: 'Proyectos',
-    sealLabel: 'All-Star Ranger: ver mi perfil de Trailblazer',
+    sealLabel: 'Expeditioner: ver mi perfil de Trailblazer',
   },
   clients: 'Marcas para las que he trabajado con Salesforce',
   work: {
@@ -174,16 +195,37 @@ const es: typeof en = {
   experience: {
     title: 'Experiencia',
     present: 'Actualidad',
-    sirocco:
-      'Desarrollo de soluciones escalables para clientes internacionales con metodología SAFe. Especializado en Apex, Lightning Web Components (LWC) e integraciones complejas, con despliegue mediante Copado.',
-    inetum:
-      'Referente técnico en arquitectura Salesforce, con el diseño de soluciones seguras y escalables. Liderazgo de equipo y definición de estrategias de CI/CD y de la evolución del sistema.',
-    omegaLead:
-      'Responsable del diseño de soluciones avanzadas con Agentforce. Mentoría de perfiles júnior, optimización de procesos críticos y revisión de código con estándares de CI/CD.',
-    omegaConsultant:
-      'Implementación de automatizaciones e integraciones en varios sectores. Responsable de migraciones de datos, configuración de entornos seguros y desarrollo avanzado en Apex y LWC.',
-    omegaDeveloper:
-      'Personalización de la plataforma y automatización de procesos de negocio en Sales y Service Cloud, con soluciones escalables y fáciles de mantener.',
+    profound: [
+      'Liderazgo de personalización, desarrollo e integraciones de Salesforce CRM con foco en proyectos de Sales Cloud.',
+      'Colaboración en procesos de RevOps, modelos de seguridad, arquitecturas escalables y modelos de datos.',
+      'Construcción de automatizaciones complejas y soluciones full-stack usando Flows, LWC, Aura, Apex, REST APIs, Python, n8n, JavaScript, Claude Code y Cursor Code Pro.',
+      'Desarrollo de funcionalidad CPQ a medida y estandarización de CI/CD con Salesforce DevOps Center y GitHub.',
+      'Configuración de OwnBackup para protección de datos en producción y recuperación ante desastres.',
+    ],
+    cloudgaia: [
+      'Liderazgo en personalización, desarrollo, integraciones, automatización de procesos y entregas ágiles en Salesforce para las industrias de Ventas, Servicios, Finanzas y Seguros.',
+      'Integración de Salesforce con Azure Cognitive Services, Monday.com y APIs externas.',
+    ],
+    findo: [
+      'Implementación de APIs RESTful y microservicios backend para una aplicación fintech B2B/B2C.',
+      'Gestión de despliegues en AWS y scripts de CI/CD DevOps con Java, Spring Boot y PostgreSQL.',
+    ],
+    movistar: [
+      'Desarrollo de APIs backend para aplicaciones web de canales digitales y aplicaciones móviles.',
+      'Pruebas de carga y estrés con LoadRunner y trabajo colaborativo con equipos ágiles de producto, marketing, SOA y arquitectura.',
+    ],
+    telecom: [
+      'Trabajo en el Departamento de Integración y Tecnología en soluciones de facturación en línea.',
+      'Integraciones con middleware, Diameter, SOAP, SQL, Python y Bash, además de pruebas UAT y QA.',
+    ],
+    isban: [
+      'Desarrollo en Java y PL/SQL para sistemas bancarios, operaciones mayoristas, cotización de divisas, auditoría interna y prevención de lavado.',
+      'Soporte de cumplimiento AFIP y administración de bases de datos Oracle 11g y SQL Server.',
+    ],
+    utn: [
+      'Desarrollo de soluciones de reportes judiciales y bases de datos legales.',
+      'Automatización de estadísticas con SQL Server, PL/SQL, Visual Basic y Java.',
+    ],
   },
   projects: {
     title: ['Código abierto y', 'proyectos propios'],
@@ -230,7 +272,7 @@ const es: typeof en = {
       invalid: 'Rellena todos los campos para que pueda responderte.',
       success: 'Recibido. Lo leeré y te responderé por correo.',
       failure:
-        'No se ha podido enviar. Escríbeme directamente a davidromancastellano@gmail.com: no quiero perder tu mensaje.',
+        'No se ha podido enviar. Escríbeme directamente a mariano.padularrosa@gmail.com: no quiero perder tu mensaje.',
     },
   },
   footer: {
