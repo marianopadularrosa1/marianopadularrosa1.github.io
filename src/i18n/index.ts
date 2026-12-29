@@ -133,11 +133,10 @@ const en = {
   },
   footer: {
     about: 'I design and build Salesforce solutions: Apex, LWC, integrations and Agentforce.',
-    facts: ['Spain (CET)', 'Spanish and English', 'Salesforce certifications'],
+    facts: ['Argentina (UTC-3)', 'Spanish and English', 'Salesforce certifications'],
     elsewhere: 'Elsewhere',
-    blog: 'ImpulsaForce blog',
+    blog: 'Medium Blog',
     trailblazer: 'Trailblazer profile',
-    community: 'ImpulsaForce is a community project, not a company.',
   },
   notFound: {
     title: 'Page not found — Mariano Padularrosa',
@@ -286,11 +285,10 @@ const es: typeof en = {
   },
   footer: {
     about: 'Diseño y construyo soluciones en Salesforce: Apex, LWC, integraciones y Agentforce.',
-    facts: ['España (CET)', 'Español e inglés', 'certificaciones Salesforce'],
+    facts: ['Argentina (UTC-3)', 'Español e inglés', 'certificaciones Salesforce'],
     elsewhere: 'También en',
-    blog: 'Blog de ImpulsaForce',
+    blog: 'Blog en Medium',
     trailblazer: 'Perfil de Trailblazer',
-    community: 'ImpulsaForce es un proyecto de comunidad, no una empresa.',
   },
   notFound: {
     title: 'Página no encontrada — Mariano Padularrosa',
