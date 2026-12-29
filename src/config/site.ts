@@ -5,8 +5,8 @@ export const site = {
     legalName: 'Mariano Padularrosa',
     role: 'Salesforce Specialist',
     email: 'mariano.padularrosa@gmail.com',
-    location: 'Spain',
-    timezone: 'CET',
+    location: 'Argentina',
+    timezone: 'UTC-3',
   },
   community: {
     name: 'ImpulsaForce',
