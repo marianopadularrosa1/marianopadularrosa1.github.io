@@ -1,20 +1,195 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Notice from '../components/Notice.astro';
-import { site } from '../config/site';
 import { useI18n } from '../i18n';
 
-const { t, href } = useI18n(Astro.currentLocale);
+const { lang, t, href } = useI18n(Astro.currentLocale);
+const MEDIUM_URL = 'https://medium.com/@mariano.padularrosa';
+const FEED_URL = 'https://medium.com/feed/@mariano.padularrosa';
+
+interface MediumPost {
+  title: string;
+  link: string;
+  date: string;
+  image?: string;
+  excerpt: string;
+  tags: string[];
+}
+
+function stripCdata(raw: string): string {
+  return raw.replace(/^<!\[CDATA\[/, '').replace(/\]\]>$/, '').trim();
+}
+
+function stripHtml(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+let posts: MediumPost[] = [];
+
+try {
+  const res = await fetch(FEED_URL, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+  if (res.ok) {
+    const xml = await res.text();
+    const itemMatches = xml.match(/<item>[\s\S]*?<\/item>/g) || [];
+    posts = itemMatches.map((item) => {
+      const titleMatch = item.match(/<title>([\s\S]*?)<\/title>/);
+      const linkMatch = item.match(/<link>([\s\S]*?)<\/link>/);
+      const dateMatch = item.match(/<pubDate>([\s\S]*?)<\/pubDate>/);
+      const contentMatch = item.match(/<content:encoded>([\s\S]*?)<\/content:encoded>/);
+      const tagMatches = [...item.matchAll(/<category>([\s\S]*?)<\/category>/g)];
+
+      const rawContent = contentMatch ? stripCdata(contentMatch[1]) : '';
+      const imgMatch = rawContent.match(/<img[^>]+src="([^"]+)"/);
+      const firstParagraph = rawContent.match(/<p[^>]*>([\s\S]*?)<\/p>/);
+      const plainExcerpt = stripHtml(firstParagraph ? firstParagraph[1] : rawContent);
+
+      const parsedDate = dateMatch ? new Date(dateMatch[1].trim()) : null;
+      const formattedDate =
+        parsedDate && !isNaN(parsedDate.getTime())
+          ? parsedDate.toLocaleDateString(lang === 'es' ? 'es-AR' : 'en-US', {
+              year: 'numeric',
+              month: 'short',
+              day: 'numeric',
+            })
+          : '';
+
+      return {
+        title: titleMatch ? stripCdata(titleMatch[1]) : 'Untitled',
+        link: linkMatch ? linkMatch[1].trim().split('?')[0] : MEDIUM_URL,
+        date: formattedDate,
+        image: imgMatch ? imgMatch[1] : undefined,
+        excerpt: plainExcerpt.length > 160 ? `${plainExcerpt.slice(0, 157)}...` : plainExcerpt,
+        tags: tagMatches.map((m) => stripCdata(m[1])).slice(0, 3),
+      };
+    });
+  }
+} catch {
+  posts = [];
+}
 ---
 <BaseLayout
   title={t.blog.title}
   description={t.blog.description}
   path="/blog/"
-  indexable={false}
+  indexable={true}
   mainClass="bg-sf-mist dark:bg-gray-800 text-gray-600 dark:text-gray-100 transition-colors"
 >
-  <Notice label={site.community.name} heading={t.blog.heading} intro={t.blog.intro}>
-    <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-solid inline-flex h-14 px-7">{t.blog.follow}</a>
-    <a href={href('/')} class="btn btn-quiet inline-flex h-14 px-7">{t.blog.home}</a>
-  </Notice>
+  <section class="py-16 md:py-24 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-sf-blue dark:text-sf-light mb-3">
+            Medium · @mariano.padularrosa
+          </p>
+          <h1 class="text-4xl md:text-5xl font-extrabold text-sf-dark dark:text-white tracking-tight">
+            {t.blog.heading}
+          </h1>
+          <p class="mt-4 text-base md:text-lg text-gray-600 dark:text-gray-300 max-w-2xl leading-relaxed">
+            {t.blog.intro}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href={MEDIUM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-solid inline-flex h-12 px-6"
+          >
+            {t.blog.follow}
+            <svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <a href={href('/')} class="btn btn-quiet inline-flex h-12 px-6">
+            {t.blog.home}
+          </a>
+        </div>
+      </div>
+
+      {posts.length > 0 ? (
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {posts.map((post) => (
+            <article class="group relative bg-white dark:bg-gray-700 border border-sf-sky/30 dark:border-gray-600 rounded-[2rem] overflow-hidden shadow-sm hover:-translate-y-1 hover:border-sf-blue transition-all duration-300 flex flex-col">
+              {post.image && (
+                <div class="aspect-[2/1] overflow-hidden bg-sf-mist dark:bg-gray-800">
+                  <img
+                    src={post.image}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                </div>
+              )}
+
+              <div class="p-7 flex flex-col flex-grow justify-between">
+                <div>
+                  {post.date && (
+                    <p class="text-xs font-semibold text-sf-blue dark:text-sf-light mb-2">
+                      {post.date}
+                    </p>
+                  )}
+                  <h2 class="text-xl font-bold text-sf-dark dark:text-white mb-3 group-hover:text-sf-blue dark:group-hover:text-sf-light transition-colors leading-snug">
+                    {post.title}
+                  </h2>
+                  {post.excerpt && (
+                    <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-6">
+                      {post.excerpt}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  {post.tags.length > 0 && (
+                    <div class="flex flex-wrap gap-2 mb-5">
+                      {post.tags.map((tag) => (
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 bg-sf-mist dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-md">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  <div class="inline-flex items-center gap-2 text-sf-blue dark:text-sf-light font-bold text-sm">
+                    <a
+                      href={post.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="after:absolute after:inset-0"
+                    >
+                      {t.blog.readMore}
+                    </a>
+                    <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M13 7l5 5m0 0l-5 5m5-5H6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="bg-white dark:bg-gray-700 border border-sf-sky/30 dark:border-gray-600 rounded-3xl p-10 text-center">
+          <p class="text-gray-600 dark:text-gray-300 mb-6">{t.blog.intro}</p>
+          <a
+            href={MEDIUM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-solid inline-flex h-12 px-7"
+          >
+            {t.blog.follow}
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
 </BaseLayout>
