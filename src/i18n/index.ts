@@ -81,15 +81,19 @@ const en = {
   },
   projects: {
     title: ['Open source &', 'side projects'],
-    intro: 'Small tools I have built and published. Not client work.',
+    intro: 'Small projects I have built and published and presentations performed. Not client work.',
     github: 'View GitHub',
     repo: 'View Repository',
-    sheets:
-      'A Python tool that automates file renaming in Google Drive based on data extracted from Google Sheets, significantly improving organization and workflow efficiency.',
-    freecram:
-      'This Node.js project automates the extraction of web questions and answers to generate organized JSON files and an auto-grading Excel template for self-assessment.',
-    portfolio:
-      'A personal portfolio website built with Astro, showcasing projects and blog posts with a focus on performance, SEO, and modern web design principles.',
+    article: 'View Article',
+    post: 'View Post',
+    popups:
+      'Live presentation in Barcelona about "PopUps package and Screen Flow" at the #WomenInTech event for 20+ talented Trailblazers.',
+    datatable:
+      'A Salesforce Lightning Web Component (LWC) datatable with inline editing, custom picklist and lookup columns, and Apex backend integration to bulk-update related records on a single screen.',
+    avonni:
+      'A proof of concept that adapts the Avonni LWC library: a calendar on the Opportunity record page, plus an Account datatable with button icons and metrics powered by Apex.',
+    news:
+      'An LWC that shows the latest NewsAPI.org headlines on the Salesforce home page, filtered by a configurable category and powered by a cacheable Apex REST callout.',
     interfaces: 'Interfaces',
   },
   contact: {
@@ -143,10 +147,11 @@ const en = {
   },
   blog: {
     title: 'Blog — Mariano Padularrosa',
-    description: 'The ImpulsaForce blog is under construction. Notes on Salesforce architecture, coming later.',
-    heading: 'Blog under construction',
-    intro: 'I am preparing notes on Salesforce architecture, in Spanish and English. Until they are ready, you can find me on LinkedIn.',
-    follow: 'Follow me on LinkedIn',
+    description: 'Articles and notes on Salesforce LWC, Apex, integrations, and Flow by Mariano Padularrosa on Medium.',
+    heading: 'Medium Blog',
+    intro: 'Technical articles, LWC deep dives, and Salesforce tips published on Medium.',
+    follow: 'Visit Medium Profile',
+    readMore: 'Read on Medium',
     home: 'Back to home',
   },
 };
@@ -229,15 +234,19 @@ const es: typeof en = {
   },
   projects: {
     title: ['Código abierto y', 'proyectos propios'],
-    intro: 'Pequeñas herramientas que he creado y publicado. No son trabajos para clientes.',
+    intro: 'Pequeños proyectos que he creado y publicado, y presentaciones realizadas. No son trabajos para clientes.',
     github: 'Ver GitHub',
     repo: 'Ver repositorio',
-    sheets:
-      'Herramienta en Python que renombra archivos de Google Drive automáticamente a partir de los datos de una hoja de Google Sheets, para ordenar mejor y trabajar más rápido.',
-    freecram:
-      'Proyecto en Node.js que extrae preguntas y respuestas de la web y genera archivos JSON ordenados y una plantilla de Excel que se corrige sola, para autoevaluarse.',
-    portfolio:
-      'Portfolio personal hecho con Astro, con proyectos y artículos, y especial atención al rendimiento, el SEO y el diseño web actual.',
+    article: 'Ver artículo',
+    post: 'Ver publicación',
+    popups:
+      'Presentación en vivo en Barcelona sobre "PopUps package and Screen Flow" en el evento #WomenInTech ante más de 20 Trailblazers.',
+    datatable:
+      'Un componente Lightning Web Component (LWC) de tabla de datos para Salesforce con edición en línea, columnas personalizadas de picklist y lookup, e integración con Apex para actualizar registros relacionados desde una misma pantalla.',
+    avonni:
+      'Prueba de concepto que adapta la librería LWC de Avonni: un calendario en la página de Oportunidad y una tabla de Cuentas con botones de icono y métricas obtenidas con Apex.',
+    news:
+      'Un LWC que muestra los últimos titulares de NewsAPI.org en la página de inicio de Salesforce, filtrados por una categoría configurable y con una llamada REST cacheable en Apex.',
     interfaces: 'Interfaces',
   },
   contact: {
@@ -291,10 +300,11 @@ const es: typeof en = {
   },
   blog: {
     title: 'Blog — Mariano Padularrosa',
-    description: 'El blog de ImpulsaForce está en construcción. Más adelante, notas sobre arquitectura Salesforce.',
-    heading: 'Blog en construcción',
-    intro: 'Estoy preparando notas sobre arquitectura Salesforce, en español y en inglés. Mientras tanto, me encuentras en LinkedIn.',
-    follow: 'Sígueme en LinkedIn',
+    description: 'Artículos y notas sobre Salesforce LWC, Apex, integraciones y Flow por Mariano Padularrosa en Medium.',
+    heading: 'Blog en Medium',
+    intro: 'Artículos técnicos, guías de LWC y consejos de Salesforce publicados en Medium.',
+    follow: 'Ver perfil en Medium',
+    readMore: 'Leer en Medium',
     home: 'Volver al inicio',
   },
 };

@@ -1,33 +1,45 @@
 ---
 import { Image } from 'astro:assets';
 import { useI18n } from '../i18n';
-import sheetsImg from '../assets/projects/sheets-rename.png';
-import freecramImg from '../assets/projects/freecram-scraper.png';
-import portfolioImg from '../assets/projects/portfolio.png';
+import popupsImg from '../assets/projects/popups-screen-flow.png';
+import datatableImg from '../assets/projects/datatable-reloaded.png';
+import avonniImg from '../assets/projects/avonni-components.png';
+import newsImg from '../assets/projects/news-component.png';
 
 const { t } = useI18n(Astro.currentLocale);
 
 const projects = [
     {
-        title: "Sheets Rename Automation Tool",
-        description: t.projects.sheets,
-        tech: ["Python", "PDF", t.projects.interfaces],
-        link: "https://github.com/d4bit/SheetsRename",
-        image: sheetsImg
+        title: "PopUps package and Screen Flow",
+        description: t.projects.popups,
+        tech: ["Salesforce", "Screen Flow", "Speaker"],
+        link: "https://www.linkedin.com/feed/update/urn:li:activity:7114333448919511040/",
+        linkLabel: t.projects.post,
+        image: popupsImg
     },
     {
-        title: "FreeCram Question Scraper",
-        description: t.projects.freecram,
-        tech: ["Node.js", "Scraping", "csv"],
-        link: "https://github.com/d4bit/FreecramQuestionScraper",
-        image: freecramImg
+        title: "News Component in Salesforce",
+        description: t.projects.news,
+        tech: ["LWC", "Apex", "News API"],
+        link: "https://medium.com/@mariano.padularrosa/news-component-in-salesforce-960204adf8a1",
+        linkLabel: t.projects.article,
+        image: newsImg
     },
     {
-        title: "Astro Portfolio Website",
-        description: t.projects.portfolio,
-        tech: ["Astro", "TailwindCSS", "JavaScript"],
-        link: "https://github.com/d4bit/d4bit.github.io",
-        image: portfolioImg
+        title: "Avonni Library Modifications",
+        description: t.projects.avonni,
+        tech: ["LWC", "Apex", "Avonni"],
+        link: "https://github.com/marianopadularrosa1/avonni-components",
+        linkLabel: t.projects.repo,
+        image: avonniImg
+    },
+    {
+        title: "Datatable Reloaded",
+        description: t.projects.datatable,
+        tech: ["LWC", "Apex", "Salesforce"],
+        link: "https://github.com/marianopadularrosa1/datatableReloaded",
+        linkLabel: t.projects.repo,
+        image: datatableImg
     }
 ];
 ---
@@ -43,15 +55,35 @@ const projects = [
                     {t.projects.intro}
                 </p>
             </div>
-            <a href="https://github.com/d4bit" target="_blank" class="text-sf-blue dark:text-sf-light font-bold flex items-center gap-2 hover:underline">
-                {t.projects.github} 
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <button
+                        id="projects-prev"
+                        type="button"
+                        aria-label="Previous project"
+                        class="w-10 h-10 rounded-full bg-white dark:bg-gray-700 border border-sf-sky/40 dark:border-gray-600 text-sf-dark dark:text-white hover:border-sf-blue hover:text-sf-blue dark:hover:text-sf-light flex items-center justify-center shadow-sm transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button
+                        id="projects-next"
+                        type="button"
+                        aria-label="Next project"
+                        class="w-10 h-10 rounded-full bg-white dark:bg-gray-700 border border-sf-sky/40 dark:border-gray-600 text-sf-dark dark:text-white hover:border-sf-blue hover:text-sf-blue dark:hover:text-sf-light flex items-center justify-center shadow-sm transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+                <a href="https://github.com/marianopadularrosa1" target="_blank" class="text-sf-blue dark:text-sf-light font-bold flex items-center gap-2 hover:underline">
+                    {t.projects.github} 
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </div>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-8">
+        <div id="projects-carousel" class="projects-carousel flex gap-8 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 -mb-4">
             {projects.map((project) => (
-                <div data-reveal="card" class="group relative bg-white dark:bg-gray-700 border border-sf-sky/30 dark:border-gray-700 rounded-[2.5rem] overflow-hidden shadow-sm transition-all duration-300 ease-out flex flex-col 
+                <div data-reveal="card" class="group relative shrink-0 snap-start w-full md:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white dark:bg-gray-700 border border-sf-sky/30 dark:border-gray-700 rounded-[2.5rem] overflow-hidden shadow-sm transition-all duration-300 ease-out flex flex-col 
                             hover:-translate-y-1 hover:border-sf-blue dark:hover:border-sf-blue 
                             cursor-pointer">
                     
@@ -86,7 +118,7 @@ const projects = [
                             
                             <div class="inline-flex items-center gap-2 text-sf-blue dark:text-sf-light font-bold text-sm group/link">
                                 <a href={project.link} target="_blank" rel="noopener noreferrer" class="after:absolute after:inset-0">
-                                    {t.projects.repo}
+                                    {project.linkLabel}
                                 </a>
                                 <svg class="w-4 h-4 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path d="M13 7l5 5m0 0l-5 5m5-5H6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -99,3 +131,44 @@ const projects = [
         </div>
     </div>
 </section>
+
+<script>
+    const track = document.getElementById('projects-carousel');
+    const prevBtn = document.getElementById('projects-prev') as HTMLButtonElement | null;
+    const nextBtn = document.getElementById('projects-next') as HTMLButtonElement | null;
+
+    if (track && prevBtn && nextBtn) {
+        const step = () => {
+            const card = track.querySelector<HTMLElement>('[data-reveal="card"]');
+            const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '32');
+            return (card ? card.offsetWidth : 360) + gap;
+        };
+
+        const updateButtons = () => {
+            prevBtn.disabled = track.scrollLeft <= 2;
+            nextBtn.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+        };
+
+        prevBtn.addEventListener('click', () => {
+            track.scrollBy({ left: -step(), behavior: 'smooth' });
+        });
+
+        nextBtn.addEventListener('click', () => {
+            track.scrollBy({ left: step(), behavior: 'smooth' });
+        });
+
+        track.addEventListener('scroll', updateButtons, { passive: true });
+        window.addEventListener('resize', updateButtons);
+        updateButtons();
+    }
+</script>
+
+<style>
+    .projects-carousel {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    .projects-carousel::-webkit-scrollbar {
+        display: none;
+    }
+</style>
