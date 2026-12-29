@@ -3,8 +3,8 @@ export const site = {
   person: {
     name: 'Mariano Padularrosa',
     legalName: 'Mariano Padularrosa',
-    role: 'Salesforce Architect',
-    email: 'davidromancastellano@gmail.com',
+    role: 'Salesforce Specialist',
+    email: 'mariano.padularrosa@gmail.com',
     location: 'Spain',
     timezone: 'CET',
   },
@@ -13,9 +13,9 @@ export const site = {
     tagline: 'Salesforce content and training for the Spanish-speaking ecosystem.',
   },
   social: {
-    linkedin: 'https://www.linkedin.com/in/dabitforce',
-    github: 'https://github.com/d4bit',
-    trailblazer: 'https://www.salesforce.com/trailblazer/davidrc99',
+    linkedin: 'https://www.linkedin.com/in/marianopadularrosa/',
+    github: 'https://github.com/marianopadularrosa1',
+    trailblazer: 'https://www.salesforce.com/trailblazer/mpadularrosa',
   },
 } as const;
 

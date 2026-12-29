@@ -11,24 +11,29 @@ type ThemeKey = 'cloud' | 'sfDev' | 'logic' | 'web';
 const techStack: { name: string; logo: string; theme: ThemeKey }[] = [
     { name: "Sales Cloud", logo: "/logos/brands/sales-cloud.webp", theme: "cloud" },
     { name: "Service Cloud", logo: "/logos/brands/service-cloud.webp", theme: "cloud" },
-    { name: "Field Service Cloud", logo: "/logos/brands/field-service-cloud.webp", theme: "cloud" },
     { name: "Experience Cloud", logo: "/logos/brands/experience-cloud.webp", theme: "cloud" },
-    { name: "Data Cloud", logo: "/logos/brands/data-cloud.webp", theme: "cloud" },
-    { name: "Agentforce", logo: "/logos/brands/agentforce.webp", theme: "cloud" },
+    { name: "Marketing Cloud", logo: "/logos/brands/marketing-cloud.svg", theme: "cloud" },
+    { name: "Pardot", logo: "/logos/brands/pardot.svg", theme: "cloud" },
     { name: "Apex", logo: "/logos/brands/salesforce.webp", theme: "sfDev" },
     { name: "LWC", logo: "/logos/brands/lwc.webp", theme: "sfDev" },
     { name: "Flows", logo: "/logos/brands/salesforce.webp", theme: "sfDev" },
     { name: "SOQL", logo: "/logos/brands/salesforce.webp", theme: "sfDev" },
     { name: "Copado", logo: "/logos/brands/copado.webp", theme: "sfDev" },
-    { name: t.stack.integrations, logo: "/logos/brands/mulesoft.webp", theme: "sfDev" },
+    { name: "GitHub", logo: "/logos/brands/github.svg", theme: "sfDev" },
+    { name: "GitHub Actions", logo: "/logos/brands/github-actions.svg", theme: "sfDev" },
+    { name: "DevOps Center", logo: "/logos/brands/devops-center.svg", theme: "sfDev" },
+    { name: "Java", logo: "/logos/brands/java.svg", theme: "logic" },
+    { name: "SQL", logo: "/logos/brands/sql.svg", theme: "logic" },
+    { name: "Next.js", logo: "/logos/brands/nextjs.svg", theme: "logic" },
     { name: "JavaScript", logo: "/logos/brands/javascript.webp", theme: "logic" },
     { name: "Node.js", logo: "/logos/brands/node-js.webp", theme: "logic" },
     { name: "Python", logo: "/logos/brands/python.webp", theme: "logic" },
     { name: "NPM", logo: "/logos/brands/npm.webp", theme: "logic" },
+    { name: "React.js", logo: "/logos/brands/react.svg", theme: "web" },
+    { name: "CSS", logo: "/logos/brands/css.webp", theme: "web" },
     { name: "Astro", logo: "/logos/brands/astro.webp", theme: "web" },
     { name: "VueJS", logo: "/logos/brands/vuejs.webp", theme: "web" },
-    { name: "Tailwind CSS", logo: "/logos/brands/tailwind-css.webp", theme: "web" },
-    { name: "CSS", logo: "/logos/brands/css.webp", theme: "web" }
+    { name: "Tailwind CSS", logo: "/logos/brands/tailwind-css.webp", theme: "web" }
 ];
 
 const categories: { id: ThemeKey; label: string }[] = [

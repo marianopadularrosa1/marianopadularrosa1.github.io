@@ -6,43 +6,59 @@ const { t } = useI18n(Astro.currentLocale);
 
 const experiences = [
     {
-        role: "Salesforce Developer",
-        company: "SIROCCO GROUP",
-        period: `12/2025 - ${t.experience.present}`,
-        logo: "/logos/brands/sirocco.webp",
-        description: t.experience.sirocco,
+        role: "Senior Salesforce Engineer",
+        company: "PROFOUND",
+        initials: "PR",
+        period: `04/2026 - ${t.experience.present}`,
+        highlights: t.experience.profound,
         isCurrent: true
     },
     {
-        role: "Salesforce Architect & Technical Lead",
-        company: "INETUM",
-        period: "06/2025 - 12/2025",
-        logo: "/logos/inetum.svg",
-        description: t.experience.inetum,
+        role: "Senior Salesforce Specialist (Developer & Admin)",
+        company: "CLOUDGAIA",
+        initials: "CG",
+        period: "02/2020 - 04/2026",
+        highlights: t.experience.cloudgaia,
         isCurrent: false
     },
     {
-        role: "Technical Lead",
-        company: "OMEGA CRM CONSULTING",
-        period: "12/2024 - 06/2025",
-        logo: "/logos/brands/omega-crm.webp",
-        description: t.experience.omegaLead,
+        role: "Software Developer",
+        company: "FINDO",
+        initials: "FN",
+        period: "08/2019 - 02/2020",
+        highlights: t.experience.findo,
         isCurrent: false
     },
     {
-        role: "Technical Consultant & Developer",
-        company: "OMEGA CRM CONSULTING",
-        period: "01/2023 - 11/2024",
-        logo: "/logos/brands/omega-crm.webp",
-        description: t.experience.omegaConsultant,
+        role: "Software Engineer",
+        company: "MOVISTAR ARGENTINA",
+        initials: "MV",
+        period: "10/2018 - 08/2019",
+        highlights: t.experience.movistar,
         isCurrent: false
     },
     {
-        role: "Salesforce Developer",
-        company: "OMEGA CRM CONSULTING",
-        period: "03/2022 - 01/2023",
-        logo: "/logos/brands/omega-crm.webp",
-        description: t.experience.omegaDeveloper,
+        role: "Software Engineer",
+        company: "TELECOM ARGENTINA",
+        initials: "TC",
+        period: "04/2016 - 10/2018",
+        highlights: t.experience.telecom,
+        isCurrent: false
+    },
+    {
+        role: "Software Developer",
+        company: "ISBAN",
+        initials: "IS",
+        period: "05/2014 - 06/2015",
+        highlights: t.experience.isban,
+        isCurrent: false
+    },
+    {
+        role: "Junior Software Developer",
+        company: "UTN",
+        initials: "UTN",
+        period: "03/2009 - 04/2014",
+        highlights: t.experience.utn,
         isCurrent: false
     }
 ];
@@ -65,8 +81,8 @@ const experiences = [
                         
                         <div class="job-body">
                         <div class="flex items-start gap-4">
-                            <div class="flex-shrink-0 w-12 h-12 bg-white dark:bg-gray-800 rounded-xl border border-sf-sky/30 dark:border-gray-700 shadow-sm overflow-hidden p-1 group-hover:border-sf-blue/50 transition-colors">
-                                <img loading="lazy" decoding="async" src={job.logo} alt={job.company} width="48" height="48" class="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-500" />
+                            <div class="flex-shrink-0 w-12 h-12 bg-white dark:bg-gray-800 rounded-xl border border-sf-sky/30 dark:border-gray-700 shadow-sm overflow-hidden flex items-center justify-center group-hover:border-sf-blue/50 transition-colors">
+                                <span class="text-xs font-bold tracking-wider text-sf-blue dark:text-sf-light">{job.initials}</span>
                             </div>
 
                             <div class="flex flex-col">
@@ -81,9 +97,11 @@ const experiences = [
                         </div>
                         
                         <div class="mt-4">
-                            <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-sm">
-                                {job.description}
-                            </p>
+                            <ul class="space-y-1.5 text-gray-600 dark:text-gray-300 leading-relaxed text-sm list-disc pl-4 marker:text-sf-sky dark:marker:text-gray-600">
+                                {job.highlights.map((item) => (
+                                    <li>{item}</li>
+                                ))}
+                            </ul>
                         </div>
                         </div>
                     </div>
