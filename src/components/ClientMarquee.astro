@@ -3,19 +3,11 @@ import { useI18n } from '../i18n';
 
 const { t } = useI18n(Astro.currentLocale);
 
-const clients: { name: string; logo: string; tone?: string }[] = [
-    { name: 'Makito', logo: '/logos/brands/makito.webp' },
-    { name: 'EDP Solar', logo: '/logos/brands/edp-solar.webp' },
-    { name: 'Toyota', logo: '/logos/brands/toyota.webp' },
-    { name: 'Iberia', logo: '/logos/brands/iberia.webp' },
-    { name: 'BPCE', logo: '/logos/brands/bpce.webp' },
-    { name: 'Damm', logo: '/logos/brands/damm.webp' },
-    { name: 'Northius', logo: '/logos/brands/northius.webp' },
-    { name: 'Hoteles Barceló', logo: '/logos/brands/hoteles-barcelo.webp' },
-    { name: 'Dorna', logo: '/logos/brands/dorna.webp' },
-    { name: 'Aedas Homes', logo: '/logos/aedas-homes.png' },
-    { name: 'Keyto', logo: '/logos/keyto.svg' },
-    { name: 'Epiroc', logo: '/logos/epiroc.svg', tone: 'brightness-[.55] group-hover:brightness-100' },
+const clients: { name: string; logo?: string; tone?: string }[] = [
+    { name: 'Schroders' },
+    { name: 'Coca Cola European Partners' },
+    { name: 'Mercadolibre' },
+    { name: 'Sancor Seguros' },
 ];
 
 const marqueeItems = [...clients, ...clients];
@@ -33,18 +25,24 @@ const logoHeight = "h-12";
         <div data-belt class="animate-marquee">
             <div class="flex whitespace-nowrap items-center">
             {marqueeItems.map((client) => (
-                <div class="brand relative isolate flex-shrink-0 mx-10 group flex items-center justify-center w-40"> 
-                    <img 
-                        src={client.logo} 
-                        alt={client.name} 
-                        title={client.name}
-                        width="140"
-                        height="48"
-                        fetchpriority="low"
-                        loading="lazy"
-                        decoding="async"
-                        class={`${logoHeight} ${client.tone ?? ''} w-auto max-w-[140px] object-contain grayscale opacity-65 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-200 dark:invert-0 transition-all duration-500 cursor-pointer filter`}
-                    />
+                <div class="brand relative isolate flex-shrink-0 mx-10 group flex items-center justify-center w-52">
+                    {client.logo ? (
+                        <img
+                            src={client.logo}
+                            alt={client.name}
+                            title={client.name}
+                            width="140"
+                            height="48"
+                            fetchpriority="low"
+                            loading="lazy"
+                            decoding="async"
+                            class={`${logoHeight} ${client.tone ?? ''} w-auto max-w-[140px] object-contain grayscale opacity-65 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-200 dark:invert-0 transition-all duration-500 cursor-pointer filter`}
+                        />
+                    ) : (
+                        <span class="text-center text-xl font-bold text-gray-500 opacity-65 transition-opacity duration-500 group-hover:opacity-100 dark:text-gray-300">
+                            {client.name}
+                        </span>
+                    )}
                 </div>
             ))}
             </div>

@@ -1,8 +1,8 @@
 export const site = {
   url: 'https://d4bit.github.io',
   person: {
-    name: 'David Román',
-    legalName: 'David Román Castellano',
+    name: 'Mariano Padularrosa',
+    legalName: 'Mariano Padularrosa',
     role: 'Salesforce Architect',
     email: 'davidromancastellano@gmail.com',
     location: 'Spain',

@@ -1,20 +1,12 @@
 ---
-import { Image } from 'astro:assets';
-import portrait from '../assets/portrait-cutout.webp';
-import bear from '../assets/mascots/bear.webp';
-import astronaut from '../assets/mascots/astro.webp';
-import foxAndFriend from '../assets/mascots/fox-and-friend.webp';
-import allStar from '../assets/all-star-ranger.png';
 import CvButton from './CvButton.astro';
-import Doodle from './Doodle.astro';
 import SocialIcons from './SocialIcons.astro';
-import { site } from '../config/site';
 import { useI18n } from '../i18n';
 
-const { t, href } = useI18n(Astro.currentLocale);
+const { t } = useI18n(Astro.currentLocale);
 
 const stats = [
-  { value: '+5', label: t.hero.years },
+  { value: '+6', label: t.hero.years },
   { value: '+30', label: t.hero.projects },
 ];
 
@@ -50,7 +42,7 @@ const waves = [
 
       <h1 class="mt-5 flex flex-col">
         <span style="--i:1" class="line text-[2.6rem] min-[370px]:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-sf-dark dark:text-white tracking-tight leading-none">
-          David Román
+          Mariano Padularrosa
         </span>
         <span style="--i:2" class="line mt-3 text-2xl lg:text-4xl font-semibold text-sf-blue dark:text-sf-light tracking-tight">
           Salesforce Architect
@@ -60,9 +52,6 @@ const waves = [
       <div class="mt-6 max-w-lg lg:max-w-md xl:max-w-lg space-y-3">
         <p style="--i:3" class="line text-base lg:text-lg text-gray-600 dark:text-white/70 leading-relaxed">
           {t.hero.intro}
-        </p>
-        <p style="--i:4" class="line text-sm text-gray-600 dark:text-white/60">
-          {t.hero.founder[0]} <a href={href('/blog/')} class="text-sf-blue font-bold hover:underline">Impulsaforce</a>{t.hero.founder[1]}
         </p>
       </div>
 
@@ -90,53 +79,15 @@ const waves = [
     </div>
 
     <div class="order-1 lg:order-2 flex flex-col items-center">
-      <div class="stage relative w-[15rem] min-[370px]:w-[17.5rem] sm:w-[22rem] lg:w-[27rem] xl:w-[30rem]">
-        <div class="hex-shadow">
-          <div class="hex relative w-full aspect-[420/460] overflow-hidden">
-            <Image
-              src={portrait}
-              alt={t.hero.photoAlt}
-              widths={[480, 800, 1112]}
-              sizes="(min-width: 1280px) 480px, (min-width: 1024px) 430px, 350px"
-              loading="eager"
-              decoding="sync"
-              fetchpriority="high"
-              class="portrait absolute bottom-0 left-1/2 h-[93%] w-auto max-w-none"
-            />
-          </div>
-        </div>
-
-        <svg data-reveal="wave" class="scribble absolute -right-[9%] lg:-right-[13%] bottom-[26%] w-[34%] text-sf-sky" viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path class="wave-line" pathLength="1" d="M6 96 C34 78 62 52 74 46 C80 60 52 84 62 92 C84 78 104 40 116 30 C122 48 92 88 100 98 C122 78 140 34 154 8" />
-        </svg>
-
-        <a href={site.social.trailblazer} target="_blank" rel="noopener noreferrer" aria-label={t.hero.sealLabel} class="seal absolute -left-[11%] lg:-left-[14%] top-[19%] w-[28%]">
-          <Image src={allStar} alt="" widths={[120, 240]} sizes="130px" loading="eager" decoding="sync" class="seal-badge w-full h-auto" />
-        </a>
-
-        <a href="#certifications" data-reveal="certs" class="certs absolute -right-[12%] lg:-right-[8%] xl:-right-[13%] top-[9%] w-[35%] sm:w-[30%]">
-          <span class="certs-hex">
-            <span class="certs-edge" aria-hidden="true"><span class="edge"></span></span>
-            <span data-count class="certs-count">13</span>
-            <span class="certs-label">{t.hero.certs}</span>
-          </span>
-        </a>
-        <Doodle name="sparks" class="sparks absolute -right-[13%] lg:-right-[8%] xl:-right-[17%] top-[3%] w-[12%]" />
-
-        <div class="mascots absolute inset-x-0 bottom-0 h-0 z-20" aria-hidden="true">
-          <span class="ground absolute -bottom-3 -left-[10%] w-[50%] h-5"></span>
-          <span class="ground absolute -bottom-3 -right-[8%] w-[46%] h-5"></span>
-          <span data-reveal="mascot" class="mascot bear absolute bottom-0 -left-[8%] w-[25%]" style="--n:0">
-            <Image src={bear} alt="" widths={[240, 404]} sizes="120px" loading="eager" decoding="sync" class="w-full h-auto" />
-          </span>
-          <span data-reveal="mascot" data-buddy-home class="mascot astro absolute -bottom-1.5 left-[18%] w-[18%]" style="--n:1">
-            <Image src={astronaut} alt="" widths={[200, 311]} sizes="86px" loading="eager" decoding="sync" class="w-full h-auto" />
-          </span>
-          <span data-reveal="mascot" class="mascot fox absolute bottom-0 -right-[7%] w-[41%]" style="--n:2">
-            <Image src={foxAndFriend} alt="" widths={[400, 667]} sizes="200px" loading="eager" decoding="sync" class="w-full h-auto" />
-          </span>
-        </div>
-      </div>
+      <img
+        src="/share-card.jpg"
+        alt="Mariano Padularrosa — Salesforce Architect"
+        width="1200"
+        height="630"
+        loading="eager"
+        fetchpriority="high"
+        class="h-auto w-full max-w-2xl rounded-lg shadow-xl"
+      />
 
       <div class="socials mt-8">
         <SocialIcons />

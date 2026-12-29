@@ -1,106 +1,105 @@
 cv:
-  name: "David Román Castellano"
-  location: "Remote, Spain"
-  email: "davidromancastellano@gmail.com"
-  website: "https://d4bit.github.io"
+  name: "Mariano Padularrosa"
+  location: "Buenos Aires, Argentina"
+  email: "mariano.padularrosa@gmail.com"
   social_networks:
     - network: "LinkedIn"
-      username: "dabitforce"
+      username: "marianopadularrosa"
   sections:
     summary:
       - |
-        Salesforce Architect with 5+ years of experience designing scalable and secure solutions within consulting environments.  Specialized in Apex, Lightning Web Components, integrations, data architecture, and process automation.  Proven ability to lead technical teams, define architectures, and deliver high-impact solutions across multiple industries.
+        Experienced Software Engineer with 17+ years in software development and 6+ years specializing in Salesforce architecture, design, customization, integrations, and governance across Sales Cloud and Service Cloud. Currently driving enterprise-scale implementations for US and UK-based companies supporting over 6,000 users. Skilled in solution architecture, technical documentation, stakeholder demos, continuous platform research, and mentoring engineering teams on best practices. Native Spanish speaker with conversational English.
     experience:
-      - company: "Sirocco Group"
-        position: "Salesforce Developer"
-        location: "Remote, Spain"
-        start_date: "2025-12"
+      - company: "Profound"
+        position: "Senior Salesforce Engineer"
+        location: "Argentina"
+        start_date: "2026-04"
         end_date: "present"
         highlights:
-          - "Worked on an international client project within a consulting environment, delivering scalable Salesforce solutions."
-          - "Developed and customized applications using Apex and Lightning Web Components."
-          - "Implemented Salesforce Sales Cloud and Service Cloud functionalities, including complex Flows and integrations."
-          - "Collaborated with cross-functional teams to enhance system performance and user experience."
-      - company: "Inetum"
-        position: "Salesforce Architect & Technical Lead"
-        location: "Remote, Spain"
-        start_date: "2025-06"
-        end_date: "2025-12"
+          - "Lead Salesforce CRM customization, development, and integrations focused on Sales Cloud projects."
+          - "Partner on RevOps processes, security models, scalable architectures, and data models."
+          - "Build complex process automations and full-stack solutions using Flows, LWC, Aura, Apex, REST APIs, Python, n8n, JavaScript, Claude Code, and Cursor Code Pro."
+          - "Develop custom CPQ functionality and standardize CI/CD release management using Salesforce DevOps Center and GitHub."
+          - "Configure OwnBackup for production data protection and disaster recovery."
+      - company: "Cloudgaia"
+        position: "Senior Salesforce Specialist (Developer & Admin)"
+        location: "Argentina"
+        start_date: "2020-02"
+        end_date: "2026-04"
         highlights:
-          - "Worked as a technical reference for Salesforce architecture, designing scalable and secure solutions aligned with business requirements."
-          - "Provided guidance to technical teams and ensured best development practices."
-          - "Collaborated with stakeholders to define architectural decisions, integrations, and system evolution."
-      - company: "Omega CRM Consulting"
-        position: "Salesforce Developer - Technical Lead"
-        location: "Remote, Spain"
-        start_date: "2024-12"
-        end_date: "2025-06"
+          - "Led Salesforce customization, development, integrations, process automation, and agile delivery across Sales, Service, Financial, and Insurance industries."
+          - "Integrated Salesforce with Azure Cognitive Services, Monday.com, and external APIs."
+      - company: "Findo"
+        position: "Software Developer"
+        location: "Argentina"
+        start_date: "2019-08"
+        end_date: "2020-02"
         highlights:
-          - "Led the design and development of advanced Salesforce solutions, optimizing critical business processes."
-          - "Collaborated with consulting teams to deliver customized technical solutions. Acted as code reviewer and mentor for junior team members."
-      - company: "Omega CRM Consulting"
-        position: "Salesforce Developer - Technical Consultant"
-        location: "Remote, Spain"
-        start_date: "2023-01"
-        end_date: "2024-11"
+          - "Implemented backend RESTful APIs and microservices for a fintech B2B/B2C application."
+          - "Managed AWS deployment and CI/CD DevOps scripting using Java, Spring Boot, and PostgreSQL."
+      - company: "Movistar Argentina"
+        position: "Software Engineer"
+        location: "Buenos Aires, Argentina"
+        start_date: "2018-10"
+        end_date: "2019-08"
         highlights:
-          - "Designed and implemented integrations and automations for clients in various sectors."
-          - "Contributed to data migrations, system configuration, and secure environments."
-          - "Developed custom Apex and LWC components following Salesforce best practices."
-      - company: "Omega CRM Consulting"
-        position: "Salesforce Developer"
-        location: "Remote, Spain"
-        start_date: "2022-03"
-        end_date: "2023-01"
+          - "Built backend APIs for digital-channel web applications and mobile applications."
+          - "Performed load and stress testing with LoadRunner and collaborated across agile product, marketing, SOA, and architecture teams."
+      - company: "Telecom Argentina"
+        position: "Software Engineer"
+        location: "Buenos Aires, Argentina"
+        start_date: "2016-04"
+        end_date: "2018-10"
         highlights:
-          - "Participated in process automation projects and Salesforce customization."
-          - "Supported development teams in delivering scalable, maintainable solutions."
+          - "Worked in the Integration and Technology Department on online billing solutions."
+          - "Handled middleware, Diameter, SOAP, SQL, Python, and Bash integration work, plus UAT and QA testing."
+      - company: "ISBAN"
+        position: "Software Developer"
+        location: "Argentina"
+        start_date: "2014-05"
+        end_date: "2015-06"
+        highlights:
+          - "Developed Java and PL/SQL solutions for banking systems, wholesale exchanges, foreign-currency quotation, internal audit, and laundering-prevention workflows."
+          - "Supported AFIP compliance and managed Oracle 11g and SQL Server databases."
+      - company: "UTN"
+        position: "Junior Software Developer"
+        location: "Argentina"
+        start_date: "2009-03"
+        end_date: "2014-04"
+        highlights:
+          - "Developed judiciary and legal-database reporting solutions."
+          - "Automated statistics using SQL Server, PL/SQL, Visual Basic, and Java."
     education:
-      - institution: "University of Granada"
-        area: "Computer Engineering"
-        degree: "Bachelor's Degree"
-        location: "Granada, Spain"
-        start_date: "2017-09"
-        end_date: "2021-07"
-        highlights:
-          - "Google Developer Student Clubs: Core Team Member (2021)."
-          - "Google Developer Student Clubs: Core Team Member (2020)."
+      - institution: "Universidad Tecnológica Nacional (UTN-BA)"
+        area: "Information Systems Engineering"
+        degree: "Engineer"
+        location: "Buenos Aires, Argentina"
+        start_date: "2006"
+        end_date: "2014"
     certifications:
-      - label: Salesforce Accredited Professional - Process Automation
-        details: "2024"
-      - label: Salesforce Certified Agentforce Specialist
-        details: "2024"
-      - label: Salesforce Certified Service Cloud Consultant
-        details: "2024"
-      - label: Salesforce Certified AI Associate
-        details: "2024"
-      - label: Salesforce Certified Application Architect
-        details: "2023"
-      - label: Salesforce Certified Platform Developer II
-        details: "2023"
-      - label: Salesforce Certified Sharing & Visibility Architect
-        details: "2023"
-      - label: Salesforce Certified Associate
-        details: "2023"
-      - label: Salesforce Certified Data Architect
-        details: "2023"
-      - label: Salesforce Certified JavaScript Developer I
-        details: "2023"
+      - label: Salesforce Associate
+        details: "Current"
       - label: Salesforce Certified Administrator
-        details: "2023"
-      - label: Salesforce Certified Platform App Builder
-        details: "2023"
+        details: "Current"
       - label: Salesforce Certified Platform Developer I
-        details: "2022"
+        details: "Current"
+      - label: Salesforce Certified Platform App Builder
+        details: "Current"
+      - label: ReactJS
+        details: "Current"
+      - label: FullStack Developer
+        details: "Current"
+      - label: Scrum Foundation Professional
+        details: "Current"
     skills:
       - label: "Salesforce Expertise"
-        details: "Apex Classes & Triggers, Lightning Web Components, SOQL, Salesforce Flows, Business Process Automation."
-      - label: "Architecture & DevOps"
-        details: "Salesforce Architecture (Application, Data, Security), CI/CD, Git, Pipelines Deployment, Visibility & Security."
-      - label: "Clouds & Tools"
-        details: "Sales, Service, Field Service, Health, Financial & Experience Cloud, Agentforce."
+        details: "Apex, Lightning Web Components, Aura, SOQL, Salesforce Flows, Sales Cloud, Service Cloud, validation rules, process automation."
+      - label: "Architecture & Integrations"
+        details: "Solution architecture, security models, data models, RevOps, REST APIs, Azure Cognitive Services, Monday.com, n8n."
+      - label: "Development & DevOps"
+        details: "Java, Python, JavaScript, Spring Boot, SQL, PostgreSQL, Oracle, Git, GitHub, Salesforce DevOps Center, AWS, CI/CD."
       - label: "Languages"
-        details: "Spanish (Native), English (Advanced), Italian (Elementary)."
+        details: "Spanish (Native), English (Conversational)."
 design:
   theme: "engineeringresumes"
   page:

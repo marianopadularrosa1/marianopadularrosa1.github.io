@@ -1,11 +1,11 @@
 import cvEn from '../assets/cv.pdf';
-import cvEs from '../assets/cv.es.pdf';
+import cvEs from '../assets/cv.pdf';
 
 export type Lang = 'en' | 'es';
 
 const en = {
   ogLocale: 'en_GB',
-  homeTitle: 'David Román | Salesforce Architect in Spain',
+  homeTitle: 'Mariano Padularrosa | Salesforce Architect in Argentina',
   metaDescription:
     'Salesforce architect in Spain with 13 certifications, including Application, Data and Sharing & Visibility Architect. Apex, LWC, integrations and Agentforce.',
   skip: 'Skip to content',
@@ -17,10 +17,9 @@ const en = {
   hero: {
     kicker: 'Professional Portfolio',
     intro:
-      'Certified Salesforce architect based in Spain. I design robust, scalable architectures and optimize critical business processes across the Salesforce ecosystem.',
-    founder: ['Founder of', ', where I offer consulting, digital solutions, cybersecurity advice and mentoring for developers.'],
+      'Certified Salesforce architect based in Argentina. I design robust, scalable architectures and optimize critical business processes across the Salesforce ecosystem.',
     contact: "Let's talk",
-    photoAlt: 'David Román, in a navy blazer and light blue shirt',
+    photoAlt: 'Mariano Padularrosa, Salesforce Architect',
     years: 'Years of experience',
     certs: 'Salesforce certs',
     projects: 'Projects',
@@ -116,13 +115,13 @@ const en = {
     community: 'ImpulsaForce is a community project, not a company.',
   },
   notFound: {
-    title: 'Page not found — David Román',
+    title: 'Page not found — Mariano Padularrosa',
     heading: 'Page not found',
     intro: 'This page does not exist or has moved. Everything about my work is on the home page.',
     home: 'Go to home',
   },
   blog: {
-    title: 'Blog — David Román',
+    title: 'Blog — Mariano Padularrosa',
     description: 'The ImpulsaForce blog is under construction. Notes on Salesforce architecture, coming later.',
     heading: 'Blog under construction',
     intro: 'I am preparing notes on Salesforce architecture, in Spanish and English. Until they are ready, you can find me on LinkedIn.',
@@ -133,7 +132,7 @@ const en = {
 
 const es: typeof en = {
   ogLocale: 'es_ES',
-  homeTitle: 'David Román | Arquitecto Salesforce en España',
+  homeTitle: 'Mariano Padularrosa | Arquitecto Salesforce en Argentina',
   metaDescription:
     'Arquitecto Salesforce en España con 13 certificaciones, entre ellas Application, Data y Sharing & Visibility Architect. Apex, LWC, integraciones y Agentforce.',
   skip: 'Saltar al contenido',
@@ -146,9 +145,8 @@ const es: typeof en = {
     kicker: 'Portfolio profesional',
     intro:
       'Arquitecto Salesforce certificado, en España. Diseño arquitecturas robustas y escalables y optimizo procesos de negocio críticos dentro del ecosistema Salesforce.',
-    founder: ['Fundador de', ', donde ofrezco asesoría, soluciones digitales, asesoría en ciberseguridad y mentoría para programadores.'],
     contact: 'Hablemos',
-    photoAlt: 'David Román, con americana azul marino y camisa azul claro',
+    photoAlt: 'Mariano Padularrosa, Arquitecto Salesforce',
     years: 'Años de experiencia',
     certs: 'Certificaciones',
     projects: 'Proyectos',
@@ -244,13 +242,13 @@ const es: typeof en = {
     community: 'ImpulsaForce es un proyecto de comunidad, no una empresa.',
   },
   notFound: {
-    title: 'Página no encontrada — David Román',
+    title: 'Página no encontrada — Mariano Padularrosa',
     heading: 'Página no encontrada',
     intro: 'Esta página no existe o ha cambiado de sitio. Todo sobre mi trabajo está en la portada.',
     home: 'Ir al inicio',
   },
   blog: {
-    title: 'Blog — David Román',
+    title: 'Blog — Mariano Padularrosa',
     description: 'El blog de ImpulsaForce está en construcción. Más adelante, notas sobre arquitectura Salesforce.',
     heading: 'Blog en construcción',
     intro: 'Estoy preparando notas sobre arquitectura Salesforce, en español y en inglés. Mientras tanto, me encuentras en LinkedIn.',
