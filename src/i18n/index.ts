@@ -137,6 +137,7 @@ const en = {
     elsewhere: 'Elsewhere',
     blog: 'Medium Blog',
     trailblazer: 'Trailblazer profile',
+    credit: 'Diseño basado en el portfolio de David Roman',
   },
   notFound: {
     title: 'Page not found — Mariano Padularrosa',
@@ -289,6 +290,7 @@ const es: typeof en = {
     elsewhere: 'También en',
     blog: 'Blog en Medium',
     trailblazer: 'Perfil de Trailblazer',
+    credit: 'Diseño basado en el portfolio de David Roman',
   },
   notFound: {
     title: 'Página no encontrada — Mariano Padularrosa',
