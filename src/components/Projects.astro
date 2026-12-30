@@ -138,28 +138,76 @@ const projects = [
     const nextBtn = document.getElementById('projects-next') as HTMLButtonElement | null;
 
     if (track && prevBtn && nextBtn) {
+        const AUTO_MS = 30_000;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let timer: number | null = null;
+        let paused = false;
+
         const step = () => {
             const card = track.querySelector<HTMLElement>('[data-reveal="card"]');
             const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '32');
             return (card ? card.offsetWidth : 360) + gap;
         };
 
-        const updateButtons = () => {
-            prevBtn.disabled = track.scrollLeft <= 2;
-            nextBtn.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+        const goNext = () => {
+            const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+            if (atEnd) {
+                track.scrollTo({ left: 0, behavior: 'smooth' });
+            } else {
+                track.scrollBy({ left: step(), behavior: 'smooth' });
+            }
+        };
+
+        const goPrev = () => {
+            const atStart = track.scrollLeft <= 4;
+            if (atStart) {
+                track.scrollTo({ left: track.scrollWidth - track.clientWidth, behavior: 'smooth' });
+            } else {
+                track.scrollBy({ left: -step(), behavior: 'smooth' });
+            }
+        };
+
+        const stopAuto = () => {
+            if (timer !== null) {
+                window.clearInterval(timer);
+                timer = null;
+            }
+        };
+
+        const startAuto = () => {
+            stopAuto();
+            if (reducedMotion.matches || paused) return;
+            timer = window.setInterval(goNext, AUTO_MS);
         };
 
         prevBtn.addEventListener('click', () => {
-            track.scrollBy({ left: -step(), behavior: 'smooth' });
+            goPrev();
+            startAuto();
         });
 
         nextBtn.addEventListener('click', () => {
-            track.scrollBy({ left: step(), behavior: 'smooth' });
+            goNext();
+            startAuto();
         });
 
-        track.addEventListener('scroll', updateButtons, { passive: true });
-        window.addEventListener('resize', updateButtons);
-        updateButtons();
+        track.addEventListener('mouseenter', () => {
+            paused = true;
+            stopAuto();
+        });
+        track.addEventListener('mouseleave', () => {
+            paused = false;
+            startAuto();
+        });
+        track.addEventListener('focusin', () => {
+            paused = true;
+            stopAuto();
+        });
+        track.addEventListener('focusout', () => {
+            paused = false;
+            startAuto();
+        });
+
+        startAuto();
     }
 </script>
 
