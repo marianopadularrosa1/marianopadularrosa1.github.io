@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-const SITE = 'https://d4bit.github.io';
+const SITE = 'https://marianopadularrosa1.github.io';
 
 export default defineConfig({
     site: SITE,

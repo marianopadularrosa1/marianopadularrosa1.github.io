@@ -1,5 +1,5 @@
 export const site = {
-  url: 'https://d4bit.github.io',
+  url: 'https://marianopadularrosa1.github.io',
   person: {
     name: 'Mariano Padularrosa',
     legalName: 'Mariano Padularrosa',
@@ -25,5 +25,5 @@ export const contact = {
 } as const;
 
 export const analytics = {
-  goatcounter: 'd4bit' as string | null,
+  goatcounter: null as string | null,
 } as const;
