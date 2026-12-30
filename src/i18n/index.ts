@@ -80,7 +80,7 @@ const en = {
     ],
   },
   projects: {
-    title: ['Open source &', 'side projects'],
+    title: ['Presentations and', 'open source projects'],
     intro: 'Small projects I have built and published and presentations performed. Not client work.',
     github: 'View GitHub',
     repo: 'View Repository',
@@ -233,7 +233,7 @@ const es: typeof en = {
     ],
   },
   projects: {
-    title: ['Código abierto y', 'proyectos propios'],
+    title: ['Presentaciones y', 'proyectos de código abierto'],
     intro: 'Pequeños proyectos que he creado y publicado, y presentaciones realizadas. No son trabajos para clientes.',
     github: 'Ver GitHub',
     repo: 'Ver repositorio',
